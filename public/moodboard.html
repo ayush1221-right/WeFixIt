@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeFixIt Moodboard</title>
+<style>
+  /* 1. Colors are stored as CSS variables */
+  :root {
+    --brand: #103A33;
+    --accent: #C8F000;
+    --bg: #FFFFFF;
+    --card: #F2F5F3;
+    --text: #14211C;
+    --panel: var(--brand);
+  }
+
+  /* 2. Dark mode = same variables, new values */
+  [data-theme="dark"] {
+    --bg: #16100D;
+    --card: #33271F;
+    --text: #FAF1E3;
+    --panel: color-mix(in srgb, var(--brand) 70%, black);
+  }
+
+  body { margin: 0; padding: 24px; font-family: sans-serif; background: var(--bg); color: var(--text); }
+  .hero { background: var(--panel); color: #fff; padding: 32px; border-radius: 20px; }
+  .hero h1 { font-size: 48px; margin: 0 0 8px; }
+  .card { background: var(--card); color: var(--text); padding: 16px; border-radius: 16px; margin-top: 24px; }
+  button { background: var(--accent); color: #111; border: 0; padding: 12px 20px; border-radius: 12px; font-weight: bold; cursor: pointer; }
+</style>
+</head>
+<body>
+
+  <button id="mode">Toggle dark mode</button>
+
+  <p>Pick a palette:
+    <button data-brand="#103A33" data-accent="#C8F000">Forest &amp; Lime</button>
+    <button data-brand="#5A4030" data-accent="#F2B84B">Cozy Marigold</button>
+  </p>
+  <p>Or choose your own:
+    <input type="color" id="brand" value="#103a33">
+    <input type="color" id="accent" value="#c8f000">
+  </p>
+
+  <div class="hero">
+    <h1>Home Repairs. Sorted.</h1>
+    <p>Find trusted local professionals for repairs and maintenance.</p>
+    <div class="card">
+      <p>Lazimpat, Kathmandu</p>
+      <button>Find a Technician</button>
+    </div>
+  </div>
+
+<script>
+  const root = document.documentElement;
+
+  // 3. Dark mode toggle: flip the data-theme attribute
+  document.getElementById('mode').onclick = () =>
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+
+  // 4. Palette buttons: set the CSS variables
+  document.querySelectorAll('[data-brand]').forEach(btn => {
+    btn.onclick = () => {
+      root.style.setProperty('--brand', btn.dataset.brand);
+      root.style.setProperty('--accent', btn.dataset.accent);
+    };
+  });
+
+  // 5. Color pickers: client chooses any color
+  document.getElementById('brand').oninput = e => root.style.setProperty('--brand', e.target.value);
+  document.getElementById('accent').oninput = e => root.style.setProperty('--accent', e.target.value);
+</script>
+</body>
+</html>
