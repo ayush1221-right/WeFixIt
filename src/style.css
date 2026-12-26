@@ -248,3 +248,146 @@ body { background: var(--bg); color: var(--text); transition: background .3s, co
 .theme__pickers { display: flex; gap: 16px; font-size: 13px; font-weight: 600; }
 .theme__pickers label { display: grid; gap: 6px; }
 .theme__pickers input { width: 70px; height: 36px; border: 0; padding: 0; background: none; cursor: pointer; }
+
+
+/* NAVBAR ACCOUNT SECTION */
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-left: auto;
+}
+
+.nav__account {
+  position: relative;
+  z-index: 1002;
+}
+
+.nav__account-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 30px;
+  background: #163c32;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.nav__account-btn:hover {
+  background: #245344;
+}
+
+.nav__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #c5f36a;
+  color: #163c32;
+  font-weight: 700;
+}
+
+.nav__arrow {
+  font-size: 12px;
+}
+
+.account-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 230px;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+  z-index: 1004;
+  animation: accountDrop 0.18s ease;
+}
+
+.account-dropdown__user {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 6px;
+}
+
+.account-dropdown__user strong {
+  color: #163c32;
+  font-size: 14px;
+}
+
+.account-dropdown__user small {
+  color: #777;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.account-dropdown a,
+.account-dropdown > button {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #333;
+  text-align: left;
+  text-decoration: none;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.account-dropdown a:hover {
+  background: #f2f5ef;
+  color: #163c32;
+}
+
+.account-dropdown > button {
+  color: #c0392b;
+}
+
+.account-dropdown > button:hover {
+  background: #fff1ef;
+}
+
+.dropdown-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1003;
+  border: none;
+  background: transparent;
+  cursor: default;
+}
+
+@keyframes accountDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav__actions {
+    gap: 10px;
+  }
+
+  .nav__account-btn {
+    padding-right: 10px;
+  }
+}
